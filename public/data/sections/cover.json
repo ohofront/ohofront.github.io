@@ -46,11 +46,11 @@
 
       "items": [
         {
-          "value": "Searching",
+          "value": "Open to Opportunities",
           "links": [{ "href": null }],
           "icon": {
             "img": null,
-            "fa": "fa-solid fa-city",
+            "fa": "fa-solid fa-briefcase",
             "faColors": { "bg": null, "fill": null }
           }
         },
@@ -80,10 +80,10 @@
       "component": "ArticleInfoBlock",
       "config": {},
       "locales": {
-        "en": { "title": "**A little bit** about me..." },
-        "es": { "title": "**Un poco** sobre mí..." },
-        "fr": { "title": "**Un peu** à propos de moi..." },
-        "ko": { "title": "저에 **대해 소개하겠습니다!**" }
+        "en": { "title": "**Executive** Summary" },
+        "es": { "title": "**Resumen** Ejecutivo" },
+        "fr": { "title": "**Résumé** Exécutif" },
+        "ko": { "title": "한눈에 보는 **핵심 요약**" }
       },
 
       "items": [
@@ -95,16 +95,140 @@
           },
           "locales": {
             "en": {
-              "text": "<p>I’m a frontend developer with <b>over 3 years</b> of experience, specializing in frontend development and also handling some backend tasks. <br/> I also have production experience using Java and Python stacks.<br/> This diverse background allows me to respond flexibly to a variety of project needs.</p>"
+              "text": "<p><b>Impact-driven Frontend Engineer</b> with production experience across <b>UAM air-traffic control (CWP), fintech, enterprise CMS, and launched mobile apps</b>.<br/>• <b>Measurable Performance:</b> Cut real-time control rendering latency to 16ms (60fps) and reduced 100k-row financial search time by 91% (3.5s → 0.3s).<br/>• <b>End-to-End Ownership:</b> Shipped cross-platform React Native apps to App Store &amp; Google Play, with production backend &amp; infra experience in Java (Spring Boot), Python, Docker, and Nginx.<br/>• <b>Proven Problem Solving:</b> Korea Navigation Institute Paper Award, 2x Hackathon Winner, and AutoRAG open-source contributor.</p>"
             },
             "es": {
-              "text": "<p>Soy desarrollador frontend con <b>más de 3 años</b> de experiencia, especializado en desarrollo frontend y también con participación en tareas backend. <br/> También tengo experiencia en entornos de producción utilizando stacks de Java y Python.<br/> Esta formación diversa me permite adaptarme con flexibilidad a diversas necesidades de proyectos.</p>"
+              "text": "<p><b>Ingeniero Frontend orientado a resultados</b> con experiencia en producción en <b>control UAM (CWP), fintech, CMS empresariales y apps móviles publicadas</b>.<br/>• <b>Rendimiento medible:</b> Reduje la latencia de renderizado en tiempo real a 16ms (60fps) y aceleré búsquedas de 100k registros en un 91% (3.5s → 0.3s).<br/>• <b>Propiedad End-to-End:</b> Publicación en App Store y Google Play con React Native, además de experiencia en producción con Java (Spring Boot), Python, Docker y Nginx.<br/>• <b>Resolución comprobada:</b> Premio de artículo académico (KNI), 2 premios en hackathons y contribuidor open-source en AutoRAG.</p>"
             },
             "fr": {
-              "text": "<p>Je suis développeur frontend avec <b>plus de 3 ans</b> d'expérience, spécialisé dans le développement frontend tout en ayant travaillé aussi sur des tâches backend. <br/> J'ai également de l'expérience en production avec les stacks Java et Python.<br/> Ce parcours diversifié me permet de m'adapter facilement aux différents besoins des projets.</p>"
+              "text": "<p><b>Ingénieur Frontend orienté résultats</b> avec une expérience en production dans <b>le contrôle aérien UAM (CWP), la fintech, les CMS d'entreprise et les apps mobiles publiées</b>.<br/>• <b>Performance mesurable :</b> Latence de rendu temps réel réduite à 16ms (60fps) et recherche sur 100k lignes accélérée de 91% (3.5s → 0.3s).<br/>• <b>Maîtrise End-to-End :</b> Lancement d'apps React Native sur App Store &amp; Google Play, avec expérience production Java (Spring Boot), Python, Docker et Nginx.<br/>• <b>Impact prouvé :</b> Prix d'article scientifique (KNI), 2x lauréat de hackathons et contributeur open-source AutoRAG.</p>"
             },
             "ko": {
-              "text": "<p> 프론트엔드 개발을 전문으로 하고, 백엔드 개발 작업도 일부 수행해온 <b>3년 이상의</b> 경력을 가진 프론트엔드 개발자입니다. <br/> 또한 JAVA, Python 스택을 사용한 프로덕션 경험도 있습니다.<br/> 이 다양한 배경 덕분에 프로젝트의 다양한 요구에 유연하게 대처할 수 있습니다.</p>"
+              "text": "<p><b>성과로 증명하는 프론트엔드 엔지니어</b>로서 <b>UAM 항공 관제(CWP)·금융 핀테크·엔터프라이즈 CMS·양대 스토어 출시 앱</b>까지 즉시 투입 가능한 실무 역량을 갖추고 있습니다.<br/>• <b>정량적 성능 개선:</b> UAM 관제 60fps(180ms→16ms) 달성, 10만 건 금융 데이터 검색 91% 단축(3.5s→0.3s)<br/>• <b>엔드-투-엔드 완주:</b> React/TypeScript·React Native 양대 스토어 출시 및 Java(Spring Boot)·Python·Docker/Nginx 실무 경험<br/>• <b>검증된 문제 해결력:</b> 한국항행학회 논문 수상, 해커톤 2관왕(최우수상·우수상), AutoRAG 오픈소스 기여</p>"
+            }
+          }
+        }
+      ]
+    },
+
+    {
+      "id": "key_highlights",
+      "component": "ArticleGrid",
+      "config": {
+        "format": "grid"
+      },
+      "locales": {
+        "en": { "title": "30-Second **Impact Highlights**" },
+        "es": { "title": "**Logros Clave** en 30 Segundos" },
+        "fr": { "title": "**Impacts Clés** en 30 Secondes" },
+        "ko": { "title": "30초 요약 · **핵심 성과**" }
+      },
+
+      "items": [
+        {
+          "icon": {
+            "img": null,
+            "fa": "fa-solid fa-gauge-high",
+            "faColors": { "bg": "#10b981", "fill": "#111" }
+          },
+          "value": null,
+          "locales": {
+            "en": {
+              "title": "Rendering & Speed Optimization",
+              "info": "UAM CWP 60fps (180ms→16ms) · 100k-row search -91% · Re-renders -92%"
+            },
+            "es": {
+              "title": "Optimización de Rendimiento",
+              "info": "UAM CWP 60fps (180ms→16ms) · Búsqueda 100k -91% · Re-renders -92%"
+            },
+            "fr": {
+              "title": "Optimisation & Vitesse",
+              "info": "UAM CWP 60fps (180ms→16ms) · Recherche 100k -91% · Re-renders -92%"
+            },
+            "ko": {
+              "title": "성능 · 렌더링 최적화",
+              "info": "UAM 관제 60fps(180ms→16ms) · 10만 건 검색 91% 단축 · 불필요 리렌더 92% 감소"
+            }
+          }
+        },
+
+        {
+          "icon": {
+            "img": null,
+            "fa": "fa-solid fa-shield-halved",
+            "faColors": { "bg": "#38bdf8", "fill": "#111" }
+          },
+          "value": null,
+          "locales": {
+            "en": {
+              "title": "Operational Efficiency & Reliability",
+              "info": "2,000-room batch DB rollback 0% · Incident response -75% · Settlement time -82%"
+            },
+            "es": {
+              "title": "Eficiencia y Estabilidad Operativa",
+              "info": "Rollback DB en lote 0% · Respuesta a incidentes -75% · Liquidación -82%"
+            },
+            "fr": {
+              "title": "Fiabilité & Efficacité Opérationnelle",
+              "info": "Rollback DB batch 0% · Temps de réaction -75% · Traitement admin -82%"
+            },
+            "ko": {
+              "title": "운영 효율 · 시스템 안정성",
+              "info": "2,000객실 일괄처리 DB 롤백 0% · 비상 인지시간 75% 단축 · 정산 소요시간 82% 단축"
+            }
+          }
+        },
+
+        {
+          "icon": {
+            "img": null,
+            "fa": "fa-solid fa-rocket",
+            "faColors": { "bg": "#f97316", "fill": "#fff" }
+          },
+          "value": null,
+          "locales": {
+            "en": {
+              "title": "Product Launches & Retention",
+              "info": "App Store & Google Play launch (weekly retention 24%→68%) · Solo full-stack service live"
+            },
+            "es": {
+              "title": "Lanzamientos y Retención",
+              "info": "Lanzamiento App Store y Google Play (retención 24%→68%) · Servicio full-stack activo"
+            },
+            "fr": {
+              "title": "Lancements Produit & Rétention",
+              "info": "Lancement App Store & Google Play (rétention 24%→68%) · Service full-stack en production"
+            },
+            "ko": {
+              "title": "제품 출시 · 비즈니스 성과",
+              "info": "양대 스토어 앱 출시(주간 유지율 24%→68%) · 1인 풀스택 서비스(seowonfc.com) 배포·운영"
+            }
+          }
+        },
+
+        {
+          "icon": {
+            "img": null,
+            "fa": "fa-solid fa-trophy",
+            "faColors": { "bg": "#a855f7", "fill": "#fff" }
+          },
+          "value": null,
+          "locales": {
+            "en": {
+              "title": "Awards & Open Source",
+              "info": "Korea Navigation Institute Paper Award · 2x Hackathon Winner · AutoRAG OSS PR"
+            },
+            "es": {
+              "title": "Premios y Open Source",
+              "info": "Premio Paper KNI · 2x Ganador de Hackathon · Contribución OSS AutoRAG"
+            },
+            "fr": {
+              "title": "Distinctions & Open Source",
+              "info": "Prix Paper KNI · 2x Lauréat Hackathon · Contribution OSS AutoRAG"
+            },
+            "ko": {
+              "title": "논문 · 수상 · 오픈소스",
+              "info": "한국항행학회 논문 수상 · SK플래닛/약학 IT 해커톤 2관왕 · AutoRAG 오픈소스 기여"
             }
           }
         }
