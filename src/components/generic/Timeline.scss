@@ -129,3 +129,77 @@ header.timeline-content-header {
         padding-right: 0;
     }
 }
+
+/* Scannable Achievement-Focused Experience Styling */
+.timeline-content-body .text {
+    line-height: 1.7;
+
+    .exp-lead {
+        margin-bottom: 1rem;
+        font-size: 0.95rem;
+        font-weight: 500;
+        opacity: 0.92;
+    }
+
+    .exp-project {
+        padding: 0.85rem 1rem;
+        margin-bottom: 0.85rem;
+        border-radius: 10px;
+        background-color: rgba(128, 128, 128, 0.06);
+        border-left: 3px solid var(--theme-primary);
+
+        &:last-child {
+            margin-bottom: 0;
+        }
+    }
+
+    .exp-project-header {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: 0.5rem;
+        margin-bottom: 0.55rem;
+
+        strong {
+            font-size: 0.98rem;
+            font-weight: 700;
+        }
+
+        .exp-period {
+            font-size: 0.8rem;
+            font-weight: 600;
+            opacity: 0.65;
+            white-space: nowrap;
+        }
+    }
+
+    .exp-list {
+        list-style: none;
+        padding-left: 0;
+        margin: 0;
+        display: flex;
+        flex-direction: column;
+        gap: 0.5rem;
+
+        li {
+            position: relative;
+            font-size: 0.9rem;
+            line-height: 1.65;
+        }
+    }
+
+    .exp-badge {
+        display: inline-block;
+        padding: 0.12rem 0.52rem;
+        margin-right: 0.45rem;
+        border-radius: 6px;
+        font-size: 0.76rem;
+        font-weight: 700;
+        letter-spacing: 0.01em;
+        background-color: var(--theme-primary);
+        color: #ffffff;
+        vertical-align: 1px;
+        white-space: nowrap;
+    }
+}
