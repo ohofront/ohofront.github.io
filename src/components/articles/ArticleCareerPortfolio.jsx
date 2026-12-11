@@ -214,13 +214,52 @@ function ArticleCareerPortfolio() {
             >
               <FaIcon iconName="fa-solid fa-file-arrow-down" /> 이력서/포트폴리오 PDF 다운로드
             </a>
-            <a href="https://github.com/ohofront" target="_blank" rel="noreferrer" className="btn-3d primary">
+            <button
+              type="button"
+              onClick={() => scrollToProject(projects[0]?.id)}
+              className="btn-3d primary"
+            >
+              <FaIcon iconName="fa-solid fa-chart-line" /> 핵심 성과 · 프로젝트 바로가기
+            </button>
+            <a href="https://github.com/ohofront" target="_blank" rel="noreferrer" className="btn-3d secondary">
               <FaIcon iconName="fa-brands fa-github" /> GitHub 프로필
             </a>
             <a href="https://medium.com/@youngho7482" target="_blank" rel="noreferrer" className="btn-3d secondary">
               <FaIcon iconName="fa-solid fa-pen-nib" /> 기술 블로그
             </a>
           </nav>
+
+          {/* 30-Second Recruiter Executive Snapshot */}
+          <div className="executive-snapshot-3d" aria-label="30초 핵심 성과 요약">
+            <div className="snapshot-header">
+              <span className="snapshot-pill">
+                <FaIcon iconName="fa-solid fa-stopwatch" /> 30초 핵심 성과 요약
+              </span>
+              <span className="snapshot-caption">즉시 전력 투입 가능한 실무 경력 · 정량적 개선 지표</span>
+            </div>
+            <div className="snapshot-grid">
+              <div className="snapshot-card" style={{ "--snap-color": "#10b981" }}>
+                <span className="snap-label">실시간 · 대용량 성능 개선</span>
+                <strong className="snap-value">60fps · 91% 단축</strong>
+                <p className="snap-desc">UAM 관제 렌더링 180ms→16ms · 10만 건 검색 3.5s→0.3s</p>
+              </div>
+              <div className="snapshot-card" style={{ "--snap-color": "#38bdf8" }}>
+                <span className="snap-label">운영 효율 · 시스템 안정성</span>
+                <strong className="snap-value">DB 롤백 0% · 대응 -75%</strong>
+                <p className="snap-desc">2,000객실 배치 8.4s→1.1s · 비상 인지 8.5s→2.1s</p>
+              </div>
+              <div className="snapshot-card" style={{ "--snap-color": "#f97316" }}>
+                <span className="snap-label">제품 출시 · 리텐션 성장</span>
+                <strong className="snap-value">양대 스토어 · 유지율 +183%</strong>
+                <p className="snap-desc">모티피플 주간 유지율 24%→68% · 1인 풀스택 서비스 운영</p>
+              </div>
+              <div className="snapshot-card" style={{ "--snap-color": "#a855f7" }}>
+                <span className="snap-label">대외 검증 · 오픈소스</span>
+                <strong className="snap-value">논문 수상 · 해커톤 2관왕</strong>
+                <p className="snap-desc">한국항행학회 논문상 · SK플래닛/약학 IT 수상 · AutoRAG PR</p>
+              </div>
+            </div>
+          </div>
         </div>
       </header>
 
