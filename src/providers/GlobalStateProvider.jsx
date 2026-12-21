@@ -18,9 +18,9 @@ export const GlobalStateProvider = ({children}) => {
     const [metaverseMode, setMetaverseMode] = useState(() => {
         try {
             const saved = sessionStorage.getItem('oho_metaverse_mode')
-            return saved !== null ? saved === 'true' : true
+            return saved !== null ? saved === 'true' : false
         } catch (e) {
-            return true
+            return false
         }
     })
 
