@@ -17,6 +17,11 @@ import {
 import Article from "/src/components/wrappers/Article.jsx";
 import FaIcon from "/src/components/generic/FaIcon.jsx";
 import { capabilities, openSourceContributions, optimizationChart, projects } from "/src/data/portfolioData.js";
+import {
+  heroThreeLineSummary,
+  projectHighlightRules,
+  projectThreeLineSummaries,
+} from "/src/data/portfolioHighlights.js";
 import MetaverseWorld from "/src/components/metaverse/MetaverseWorld.jsx";
 import Scrollbar from "smooth-scrollbar";
 import { useGlobalState } from "/src/providers/GlobalStateProvider.jsx";
@@ -228,6 +233,27 @@ function ArticleCareerPortfolio() {
               <FaIcon iconName="fa-solid fa-pen-nib" /> 기술 블로그
             </a>
           </nav>
+
+          {/* 5-Second 3-Line Recruiter Banner */}
+          <div className="hero-three-line-banner" aria-label="5초 3줄 핵심 요약">
+            <div className="banner-title-row">
+              <span className="banner-badge">
+                <FaIcon iconName="fa-solid fa-bolt" /> 5초 3줄 요약
+              </span>
+              <span className="banner-subtitle">긴 설명 없이 바로 확인하는 즉시 전력 역량</span>
+            </div>
+            <ol className="banner-lines">
+              {heroThreeLineSummary.map((line, idx) => (
+                <li key={line.tag} style={{ "--line-accent": line.accent }}>
+                  <span className="line-num">0{idx + 1}</span>
+                  <span className="line-tag">{line.tag}</span>
+                  <span className="line-text">
+                    <strong>[{line.lead}]</strong> {line.body}
+                  </span>
+                </li>
+              ))}
+            </ol>
+          </div>
 
           {/* 30-Second Recruiter Executive Snapshot */}
           <div className="executive-snapshot-3d" aria-label="30초 핵심 성과 요약">
@@ -528,6 +554,9 @@ function OpenSourceCard3D({ item }) {
           ))}
         </div>
 
+        {/* 5-Second 3-Line Summary Banner above long text */}
+        <ProjectThreeLineBanner projectId={item.id} />
+
         {/* Detailed Problem & Implementation Breakdown */}
         <details className="project-details-toggle" open>
           <summary>
@@ -535,6 +564,7 @@ function OpenSourceCard3D({ item }) {
             <FaIcon iconName="fa-solid fa-chevron-down" />
           </summary>
           <div className="project-details-content">
+            <HighlightLegend />
             {/* 직면했던 문제 상황 (Problem Context) */}
             <div className="detail-block challenge-block">
               <h5>
@@ -542,7 +572,9 @@ function OpenSourceCard3D({ item }) {
               </h5>
               <ul className="opensource-problem-list">
                 {item.problem.map((prob, idx) => (
-                  <li key={idx}>{prob}</li>
+                  <li key={idx}>
+                    <HighlightedText text={prob} projectId={item.id} />
+                  </li>
                 ))}
               </ul>
             </div>
@@ -560,7 +592,9 @@ function OpenSourceCard3D({ item }) {
                       <strong className="sol-title">{sol.title}</strong>
                       <code className="sol-target">{sol.target}</code>
                     </div>
-                    <p className="sol-desc">{sol.desc}</p>
+                    <p className="sol-desc">
+                      <HighlightedText text={sol.desc} projectId={item.id} />
+                    </p>
                   </div>
                 ))}
               </div>
@@ -736,6 +770,9 @@ function ProjectCard3D({ project, index }) {
           ))}
         </div>
 
+        {/* 5-Second 3-Line Summary Banner above long text */}
+        <ProjectThreeLineBanner projectId={project.id} />
+
         {/* Expandable Process & Problem Solving */}
         <details className="project-details-toggle">
           <summary>
@@ -743,13 +780,18 @@ function ProjectCard3D({ project, index }) {
             <FaIcon iconName="fa-solid fa-chevron-down" />
           </summary>
           <div className="project-details-content">
+            <HighlightLegend />
+
+            {/* Tier 1: 핵심 문제 해결 및 의사결정 스토리 */}
             {/* 1. 완벽한 서사보다 막혔던 순간 */}
             {project.unexpectedMoment && (
               <div className="detail-block unexpected-block">
                 <h5>
                   <FaIcon iconName="fa-solid fa-triangle-exclamation" /> 가장 예상과 달랐던 순간 (막혔던 순간)
                 </h5>
-                <p className="narrative-text">{project.unexpectedMoment}</p>
+                <p className="narrative-text">
+                  <HighlightedText text={project.unexpectedMoment} projectId={project.id} />
+                </p>
               </div>
             )}
 
@@ -764,13 +806,17 @@ function ProjectCard3D({ project, index }) {
                     <span className="decision-badge badge-unselected">
                       <FaIcon iconName="fa-solid fa-xmark" /> 고르지 않은 대안
                     </span>
-                    <p>{project.decision.unselected}</p>
+                    <p>
+                      <HighlightedText text={project.decision.unselected} projectId={project.id} />
+                    </p>
                   </div>
                   <div className="decision-item selected">
                     <span className="decision-badge badge-selected">
                       <FaIcon iconName="fa-solid fa-check" /> 선택한 방향 & 그 이유
                     </span>
-                    <p>{project.decision.selectedReason}</p>
+                    <p>
+                      <HighlightedText text={project.decision.selectedReason} projectId={project.id} />
+                    </p>
                   </div>
                 </div>
               </div>
@@ -782,7 +828,9 @@ function ProjectCard3D({ project, index }) {
                 <h5>
                   <FaIcon iconName="fa-solid fa-handshake-simple" /> 함께 만든 장면 (이견 조율 & 내 생각이 바뀐 순간)
                 </h5>
-                <p className="narrative-text">{project.collaborationStory}</p>
+                <p className="narrative-text">
+                  <HighlightedText text={project.collaborationStory} projectId={project.id} />
+                </p>
               </div>
             )}
 
@@ -794,35 +842,64 @@ function ProjectCard3D({ project, index }) {
                 </h5>
                 <blockquote className="retrospective-quote">
                   <FaIcon iconName="fa-solid fa-quote-left" />
-                  <span>{project.retrospective}</span>
+                  <span>
+                    <HighlightedText text={project.retrospective} projectId={project.id} />
+                  </span>
                 </blockquote>
               </div>
             )}
 
+            {/* Tier 2: 참고용 상세 기술 명세 */}
+            <div className="detail-tier-divider">
+              <span>상세 기술 명세 · 구현 과정 및 인사이트</span>
+            </div>
+
             {/* 5. 기술적 도전 및 해결 전략 */}
             {project.challenge && (
-              <div className="detail-block challenge-block">
+              <div className="detail-block detail-secondary challenge-block">
                 <h5>
                   <FaIcon iconName="fa-solid fa-bug" /> 직면했던 기술적 문제
                 </h5>
-                <p>{project.challenge}</p>
+                <p>
+                  <HighlightedText text={project.challenge} projectId={project.id} />
+                </p>
               </div>
             )}
             {project.solution && (
-              <div className="detail-block solution-block">
+              <div className="detail-block detail-secondary solution-block">
                 <h5>
                   <FaIcon iconName="fa-solid fa-lightbulb" /> 기술 해결 전략 및 구현
                 </h5>
-                <p>{project.solution}</p>
+                <p>
+                  <HighlightedText text={project.solution} projectId={project.id} />
+                </p>
               </div>
             )}
 
             {/* 6. 진행 과정 & 주요 기능 */}
-            <DetailSection title="상세 진행 과정" items={project.process} icon="fa-solid fa-list-check" />
-            <DetailSection title="주요 기능" items={project.features} icon="fa-solid fa-wand-magic-sparkles" />
+            <DetailSection
+              title="상세 진행 과정"
+              items={project.process}
+              icon="fa-solid fa-list-check"
+              className="detail-secondary"
+              projectId={project.id}
+            />
+            <DetailSection
+              title="주요 기능"
+              items={project.features}
+              icon="fa-solid fa-wand-magic-sparkles"
+              className="detail-secondary"
+              projectId={project.id}
+            />
 
             {/* 7. 핵심 인사이트 & 시사점 */}
-            <DetailSection title="핵심 인사이트 & 시사점" items={project.insights} icon="fa-solid fa-star" className="insight-block" />
+            <DetailSection
+              title="핵심 인사이트 & 시사점"
+              items={project.insights}
+              icon="fa-solid fa-star"
+              className="detail-secondary insight-block"
+              projectId={project.id}
+            />
           </div>
         </details>
       </div>
@@ -830,7 +907,115 @@ function ProjectCard3D({ project, index }) {
   );
 }
 
-function DetailSection({ title, items, icon, className = "" }) {
+// 5초 핵심 요약 3줄 배너 (긴 텍스트 바로 위에 배치)
+function ProjectThreeLineBanner({ projectId }) {
+  const lines = projectThreeLineSummaries[projectId];
+  if (!lines || lines.length === 0) return null;
+
+  return (
+    <div className="project-three-line-banner" aria-label="프로젝트 5초 3줄 요약">
+      <div className="three-line-header">
+        <span className="three-line-pill">
+          <FaIcon iconName="fa-solid fa-bolt" /> 5초 요약 · 핵심 3줄
+        </span>
+        <span className="three-line-hint">기여도 → 문제 해결 → 정량 성과</span>
+      </div>
+      <ul className="three-line-list">
+        {lines.map((line) => (
+          <li key={line.label} style={{ "--item-accent": line.accent }}>
+            <span className="three-line-label">{line.label}</span>
+            <span className="three-line-text">{line.text}</span>
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+}
+
+// 하이라이트 색상 범례
+function HighlightLegend() {
+  return (
+    <div className="highlight-legend" aria-hidden="true">
+      <span className="legend-item">
+        <span className="hl-pain">문제 상황</span>
+      </span>
+      <span className="legend-item">
+        <strong className="hl-tech">기술 해결</strong>
+      </span>
+      <span className="legend-item">
+        <strong className="hl-owner">주도 기여</strong>
+      </span>
+      <span className="legend-item">
+        <mark className="hl-impact">핵심 성과</mark>
+      </span>
+    </div>
+  );
+}
+
+// 원문 텍스트를 수정하지 않고 키워드만 시각적으로 계층화하는 하이라이터
+function HighlightedText({ text, projectId }) {
+  if (!text || typeof text !== "string") return text;
+
+  const rules = projectHighlightRules[projectId];
+  if (!rules) return text;
+
+  const entries = [];
+  const pushRules = (phrases, type) => {
+    if (!phrases) return;
+    phrases.forEach((phrase) => {
+      if (phrase) entries.push({ phrase, type });
+    });
+  };
+
+  pushRules(rules.impact, "impact");
+  pushRules(rules.owner, "owner");
+  pushRules(rules.tech, "tech");
+  pushRules(rules.pain, "pain");
+
+  if (entries.length === 0) return text;
+
+  // 긴 구절을 우선 매칭해 부분 중첩 방지
+  entries.sort((a, b) => b.phrase.length - a.phrase.length);
+
+  const escapeRegExp = (str) => str.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  const pattern = new RegExp(`(${entries.map((e) => escapeRegExp(e.phrase)).join("|")})`, "g");
+  const typeByPhrase = new Map(entries.map((e) => [e.phrase, e.type]));
+
+  const parts = text.split(pattern);
+
+  return parts.map((part, idx) => {
+    const type = typeByPhrase.get(part);
+    if (!type) return <React.Fragment key={idx}>{part}</React.Fragment>;
+    if (type === "impact") {
+      return (
+        <mark key={idx} className="hl-impact">
+          {part}
+        </mark>
+      );
+    }
+    if (type === "tech") {
+      return (
+        <strong key={idx} className="hl-tech">
+          {part}
+        </strong>
+      );
+    }
+    if (type === "owner") {
+      return (
+        <strong key={idx} className="hl-owner">
+          {part}
+        </strong>
+      );
+    }
+    return (
+      <span key={idx} className="hl-pain">
+        {part}
+      </span>
+    );
+  });
+}
+
+function DetailSection({ title, items, icon, className = "", projectId }) {
   if (!items || items.length === 0) return null;
   return (
     <div className={`detail-block ${className}`.trim()}>
@@ -839,7 +1024,9 @@ function DetailSection({ title, items, icon, className = "" }) {
       </h5>
       <ul>
         {items.map((item) => (
-          <li key={item}>{item}</li>
+          <li key={item}>
+            <HighlightedText text={item} projectId={projectId} />
+          </li>
         ))}
       </ul>
     </div>
